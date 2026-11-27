@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="250"
+     viewBox="0 0 800 250" role="img" aria-labelledby="title desc">
+  <title id="title">Windows Attack Detection and Phishing Triage in motion</title>
+  <desc id="desc">
+    Three lab machines — Ubuntu Wazuh, Kali and Metasploitable 2 — generate
+    test attacks that are detected and mapped to MITRE ATT&amp;CK. A phishing
+    email is checked against SPF, DKIM and DMARC, then enriched with
+    VirusTotal and AbuseIPDB.
+  </desc>
+
+  <style>
+    .title { font: 700 22px system-ui, sans-serif; fill: #f3f7fc }
+    .sub { font: 14px system-ui, sans-serif; fill: #bac7d6 }
+    .small { font: 13px monospace; fill: #c8d6df }
+    .packet { animation: transfer 6s ease-in-out infinite }
+    .detect { animation: detect 6s ease infinite }
+    .check { animation: check 6s ease infinite }
+    .scan { animation: sweep 6s ease-in-out infinite }
+
+    @keyframes transfer {
+      0%, 26% { transform: translateX(0); opacity: 0 }
+      30% { transform: translateX(0); opacity: 1 }
+      46% { transform: translateX(52px); opacity: 1 }
+      49%, 100% { transform: translateX(52px); opacity: 0 }
+    }
+    @keyframes detect {
+      0%, 33% { opacity: .08 }
+      46%, 85% { opacity: 1 }
+      100% { opacity: .08 }
+    }
+    @keyframes check {
+      0%, 46% { opacity: .15 }
+      58%, 90% { opacity: 1 }
+      100% { opacity: .15 }
+    }
+    @keyframes sweep {
+      0%, 8% { transform: translateY(0); opacity: 0 }
+      14% { transform: translateY(0); opacity: 1 }
+      60% { transform: translateY(66px); opacity: 1 }
+      67%, 100% { transform: translateY(66px); opacity: 0 }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .packet, .detect, .check, .scan { animation: none }
+      .scan, .packet { opacity: 0 }
+    }
+  </style>
+
+  <!-- Windows Attack Detection Lab -->
+  <rect x="2" y="2" width="390" height="246" rx="16"
+        fill="#0a1622" stroke="#1d3a4a"/>
+  <text x="22" y="39" class="title">Windows Attack Detection</text>
+  <text x="22" y="62" class="sub">Wazuh · Sysmon · Suricata</text>
+
+  <g font-family="monospace" font-size="13">
+    <rect x="22" y="78" width="150" height="30" rx="7" fill="#142e30" stroke="#395455"/>
+    <text x="34" y="98" fill="#e9eff6">kali → attack</text>
+    <rect x="22" y="118" width="150" height="30" rx="7" fill="#142e30" stroke="#395455"/>
+    <text x="34" y="138" fill="#e9eff6">wazuh → detect</text>
+    <rect x="22" y="158" width="150" height="30" rx="7" fill="#142e30" stroke="#395455"/>
+    <text x="34" y="178" fill="#e9eff6">metasploitable 2</text>
+  </g>
+  <path d="M172 133h52" stroke="#42786e" stroke-dasharray="3 4"/>
+  <circle class="packet" cx="178" cy="133" r="4" fill="#00e676"/>
+
+  <rect x="224" y="78" width="146" height="110" rx="9"
+        fill="#142e30" stroke="#4d8c7b"/>
+  <text class="detect" x="238" y="108" font-family="monospace" font-size="14" fill="#00e676">3 attacks found</text>
+  <text class="detect" x="238" y="132" font-family="monospace" font-size="13" fill="#e9eff6">failed logins</text>
+  <text class="detect" x="238" y="154" font-family="monospace" font-size="13" fill="#e9eff6">brute-force</text>
+  <text class="detect" x="238" y="176" font-family="monospace" font-size="13" fill="#e9eff6">PowerShell exec</text>
+
+  <text x="22" y="222" class="small">3-machine VMware lab → MITRE ATT&amp;CK</text>
+
+  <!-- Phishing Email Triage -->
+  <rect x="408" y="2" width="390" height="246" rx="16"
+        fill="#0d1a12" stroke="#1d3a4a"/>
+  <text x="430" y="39" class="title">Phishing Triage</text>
+  <text x="430" y="62" class="sub">Python · Streamlit · IOC enrichment</text>
+
+  <rect x="430" y="78" width="346" height="30" rx="8" fill="#183638"/>
+  <text x="444" y="99" class="small">From: unknown sender — “verify your account”</text>
+
+  <g font-family="monospace" font-size="14">
+    <text class="check" x="430" y="140" fill="#00e676">SPF ✓</text>
+    <text class="check" x="510" y="140" fill="#00e676">DKIM ✓</text>
+    <text class="check" x="600" y="140" fill="#ff5f57">DMARC ✕</text>
+  </g>
+  <rect class="scan" x="430" y="150" width="346" height="5" fill="#00e676" opacity=".7"/>
+
+  <g font-family="monospace" font-size="13">
+    <rect x="430" y="168" width="160" height="28" rx="7" fill="#142e30" stroke="#395455"/>
+    <text x="444" y="187" fill="#e9eff6">VirusTotal</text>
+    <rect x="606" y="168" width="170" height="28" rx="7" fill="#142e30" stroke="#395455"/>
+    <text x="620" y="187" fill="#e9eff6">AbuseIPDB</text>
+  </g>
+
+  <text x="430" y="222" class="small">4 artifact types · sample emails · verdict documented</text>
+</svg>

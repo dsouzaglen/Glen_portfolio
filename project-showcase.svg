@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240"
+     viewBox="0 0 800 240" role="img" aria-labelledby="title desc">
+  <title id="title">Glen's SOC projects in motion</title>
+  <desc id="desc">
+    A BOTS v3 dashboard chart grows to 2,083,056 events with 427 successful
+    and 3 failed logons. Beside it, an alert queue is triaged into
+    true-positive and false-positive verdicts.
+  </desc>
+
+  <style>
+    .heading { font: 700 22px system-ui, sans-serif; fill: #f1f5fc; }
+    .label { font: 15px monospace; }
+    .num { font: 700 20px monospace; fill: #eafff3; }
+    .small { font: 13px monospace; fill: #9fb3c8; }
+
+    .bar { animation: grow 4s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
+    @keyframes grow {
+      0%, 100% { transform: scaleY(.45); }
+      50% { transform: scaleY(1); }
+    }
+    .bar2 { animation-delay: -.7s; }
+    .bar3 { animation-delay: -1.4s; }
+
+    .verdict { opacity: 0; animation: show 6s step-end infinite; }
+    .v1 { animation-name: v1; }
+    .v2 { animation-name: v2; }
+    @keyframes v1 { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
+    @keyframes v2 { 0%, 74% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+    .scan { animation: scan 6s ease-in-out infinite; }
+    @keyframes scan {
+      0%, 8% { transform: translateY(0); opacity: .8; }
+      42% { transform: translateY(96px); opacity: .8; }
+      48%, 100% { transform: translateY(96px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .verdict, .scan { animation: none; }
+      .verdict { opacity: 1; }
+      .scan { opacity: 0; }
+    }
+  </style>
+
+  <!-- SOC Monitoring Dashboard — BOTS v3 -->
+  <rect x="2" y="2" width="390" height="236" rx="16"
+        fill="#0a1622" stroke="#1d3a4a"/>
+  <text class="heading" x="24" y="42">SOC Monitoring Dashboard</text>
+  <text class="label" x="24" y="66" fill="#8ce5d0">Splunk · BOTS v3 · 4-panel</text>
+
+  <g>
+    <rect class="bar" x="40" y="110" width="34" height="80" rx="4" fill="#00e676"/>
+    <rect class="bar bar2" x="92" y="110" width="34" height="80" rx="4" fill="#8ce5d0"/>
+    <rect class="bar bar3" x="144" y="110" width="34" height="80" rx="4" fill="#00a0e3"/>
+    <rect x="196" y="170" width="34" height="20" rx="4" fill="#ff5f57"/>
+  </g>
+  <text class="num" x="24" y="216">2,083,056 events</text>
+  <text class="small" x="240" y="216">4624: 427 · 4625: 3</text>
+
+  <!-- SOC Alert Investigation -->
+  <rect x="408" y="2" width="390" height="236" rx="16"
+        fill="#0d1a12" stroke="#1d3a4a"/>
+  <text class="heading" x="430" y="42">Alert Investigation</text>
+  <text class="label" x="430" y="66" fill="#8ce5d0">Splunk · Wazuh · Incident report</text>
+
+  <g font-family="monospace" font-size="14">
+    <rect x="430" y="84" width="346" height="30" rx="7" fill="#142e30"/>
+    <text x="444" y="104" fill="#e9eff6">4625 failed logon — host-02</text>
+    <rect x="430" y="122" width="346" height="30" rx="7" fill="#142e30"/>
+    <text x="444" y="142" fill="#e9eff6">4624 logon — analyst-01</text>
+    <rect x="430" y="160" width="346" height="30" rx="7" fill="#142e30"/>
+    <text x="444" y="180" fill="#e9eff6">Sysmon process — powershell</text>
+  </g>
+  <rect class="scan" x="430" y="84" width="346" height="6" fill="#00e676" opacity=".7"/>
+
+  <text class="verdict v1" x="430" y="216" font-family="monospace" font-size="15" fill="#00e676">TP ✓ escalate to L2</text>
+  <text class="verdict v2" x="640" y="216" font-family="monospace" font-size="15" fill="#8ce5d0">FP ✕ close &amp; document</text>
+</svg>
