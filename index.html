@@ -123,10 +123,13 @@
     .reveal.visible { opacity: 1; transform: none; }
     .anim-divider { height: 2px; background: linear-gradient(90deg, transparent, #4ade80, #f43f5e, #22d3ee, transparent); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
     .term-window { background: #050d14; border: 1px solid rgba(140,229,208,.35); border-radius: .9rem; box-shadow: 0 0 24px rgba(74,222,128,.12); }
+    .dash-frame { position: relative; overflow: hidden; border-radius: .5rem; border: 1px solid rgba(140,229,208,.4); animation: cardPulse 3s ease-in-out infinite, pulseGlow 2.5s ease-in-out infinite; }
+    .dash-scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #4ade80, transparent); box-shadow: 0 0 16px #4ade80; animation: scanSweep 5s linear infinite; pointer-events: none; z-index: 2; }
+    .dash-live { position: absolute; top: .6rem; right: .6rem; z-index: 3; font-family: monospace; font-size: .7rem; font-weight: 700; letter-spacing: .08em; color: #fda4af; background: rgba(244,63,94,.25); border: 1px solid rgba(244,63,94,.7); border-radius: 999px; padding: .25rem .6rem; animation: flashAlert 1.2s steps(2) infinite; }
     .term-window pre { white-space: pre-wrap; word-break: break-word; }
     .count-num { font-variant-numeric: tabular-nums; }
     @media (prefers-reduced-motion: reduce) {
-      .badge-live, .badge-alert, .live-dot, .scan-line, .packet, .typed-text, .glow-card, .anim-divider { animation: none !important; }
+      .badge-live, .badge-alert, .live-dot, .scan-line, .packet, .typed-text, .glow-card, .anim-divider, .dash-frame, .dash-scan, .dash-live { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -202,7 +205,7 @@
             <span class="font-mono text-xs text-slate-300">BOTS v3 · Lab dataset</span>
           </div>
           <div class="p-3">
-            <img class="project-frame block h-auto w-full rounded-md" src="projects/splunk-bots-v3/dashboard.png" width="1754" height="967" alt="Splunk BOTS v3 dashboard displaying Windows logon counts, charts, and triage results">
+            <div class="dash-frame"><img class="project-frame block h-auto w-full rounded-md" src="projects/splunk-bots-v3/dashboard.png" width="1754" height="967" alt="Splunk BOTS v3 dashboard displaying Windows logon counts, charts, and triage results"><div class="dash-scan" aria-hidden="true"></div><span class="dash-live">● LIVE · 4-PANEL SOC DASHBOARD</span></div>
           </div>
           <div class="soc-console-case flex items-center justify-between gap-3 px-4 py-3">
             <span><span class="block text-sm font-semibold text-white">Windows logon triage in Splunk — 4-panel SOC dashboard</span></span>
@@ -252,7 +255,7 @@
             </div>
             <figure class="mx-6 sm:mx-9">
               <a href="projects/splunk-bots-v3/dashboard.png" class="block overflow-hidden rounded-xl border border-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan">
-                <img src="projects/splunk-bots-v3/dashboard.png" width="1754" height="967" alt="Splunk dashboard overview with the BOTS v3 event count, Windows logon totals, authentication timeline, and top Windows event codes" class="block h-auto w-full" loading="lazy">
+                <div class="dash-frame"><img src="projects/splunk-bots-v3/dashboard.png" width="1754" height="967" alt="Splunk dashboard overview with the BOTS v3 event count, Windows logon totals, authentication timeline, and top Windows event codes" class="block h-auto w-full" loading="lazy"><div class="dash-scan" aria-hidden="true"></div><span class="dash-live">● LIVE · 4-PANEL</span></div>
               </a>
               <figcaption class="mt-2 text-xs text-slate-400">Live screenshot — my Splunk BOTS v3 dashboard. Select the image to view it at full size.</figcaption>
             </figure>
