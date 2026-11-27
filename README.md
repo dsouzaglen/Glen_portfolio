@@ -1,10 +1,16 @@
 ![Glen Jude Dsouza — animated SOC alert flow from Splunk and Wazuh through triage to an incident report](./soc-banner.svg)
 
 <p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=22&amp;pause=1000&amp;color=00E676&amp;center=true&amp;vCenter=true&amp;width=800&amp;lines=SOC+Analyst+(L1);SIEM+Monitoring;Alert+Triage;Incident+Response;Splunk+%E2%80%A2+Wazuh+%E2%80%A2+Sentinel+(lab)" alt="Typing: SOC Analyst (L1), SIEM Monitoring, Alert Triage, Incident Response" />
+</p>
+
+<p align="center">
   <a href="https://dsouzaglen.github.io/Glen_portfolio/"><img src="https://img.shields.io/badge/Portfolio-263B62?style=for-the-badge" alt="View my portfolio" /></a>
   <a href="https://linkedin.com/in/glen-jude-dsouza-24b968255"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="Connect on LinkedIn" /></a>
   <a href="mailto:dglen3265@gmail.com"><img src="https://img.shields.io/badge/Email-B33A32?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Glen" /></a>
 </p>
+
+![Animated SOC divider](./soc-divider.svg)
 
 ## About me
 
@@ -13,6 +19,10 @@ I'm Glen, a SOC Analyst (L1) fresher from Mangaluru. I learn by building SOC lab
 I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mangaluru, **CEH v13** (EC-Council, 2025), and completed **WsCube Tech SOC Analyst Training (6-week)** in Oct 2026. I'm open to **SOC Analyst (L1)** roles in Bengaluru, Mumbai, Pune, Hyderabad and remote, including rotational / 24×7 shifts.
 
 > Every project here is **lab practice**, not production experience. Every number comes from the lab dataset or from counting my own lab work. Nothing is invented.
+
+![SOC terminal — Splunk counts Windows logons, a failed logon is flagged, verdict escalated to L2](./soc-terminal.svg)
+
+![Animated SOC divider](./soc-divider.svg)
 
 ## SOC highlights
 
@@ -42,6 +52,8 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
 ![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-C63A2B)
 ![VirusTotal](https://img.shields.io/badge/VirusTotal-394EFF)
 
+![Animated SOC divider](./soc-divider.svg)
+
 <details>
 <summary>More tools I work with</summary>
 
@@ -58,9 +70,13 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
 
 ![Windows Attack Detection Lab maps three lab attacks to MITRE ATT&CK while a phishing email is checked against SPF, DKIM and DMARC](./soc-lab-showcase.svg)
 
+![Animated SOC divider](./soc-divider.svg)
+
 [SOC Monitoring Dashboard · My portfolio](https://dsouzaglen.github.io/Glen_portfolio/) · [SOC Alert Investigation · Project notes](projects/soc-alert-investigation/) · [Windows Attack Detection Lab · Project notes](projects/windows-attack-detection/) · [Phishing Triage · Project notes](projects/phishing-triage/)
 
 **[Visit my portfolio ↗](https://dsouzaglen.github.io/Glen_portfolio/)**
+
+![Animated SOC divider](./soc-divider.svg)
 
 <details>
 <summary><strong>📊 GitHub activity</strong></summary>

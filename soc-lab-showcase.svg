@@ -12,11 +12,13 @@
     .title { font: 700 22px system-ui, sans-serif; fill: #f3f7fc }
     .sub { font: 14px system-ui, sans-serif; fill: #bac7d6 }
     .small { font: 13px monospace; fill: #c8d6df }
-    .packet { animation: transfer 6s ease-in-out infinite }
-    .detect { animation: detect 6s ease infinite }
-    .check { animation: check 6s ease infinite }
-    .scan { animation: sweep 6s ease-in-out infinite }
-
+    .packet { animation: transfer 3s ease-in-out infinite }
+    .detect { animation: detect 3s ease infinite }
+    .check { animation: check 3s ease infinite }
+    .scan { animation: sweep 3s ease-in-out infinite }
+    .mitre { animation: mitre 3s ease-in-out infinite }
+    .m1 { animation-delay: 0s } .m2 { animation-delay: -.6s } .m3 { animation-delay: -1.2s }
+    .flash { animation: flash 1s step-end infinite }
     @keyframes transfer {
       0%, 26% { transform: translateX(0); opacity: 0 }
       30% { transform: translateX(0); opacity: 1 }
@@ -39,8 +41,10 @@
       60% { transform: translateY(66px); opacity: 1 }
       67%, 100% { transform: translateY(66px); opacity: 0 }
     }
+    @keyframes mitre { 0%, 100% { opacity: .35 } 50% { opacity: 1 } }
+    @keyframes flash { 0%, 49% { opacity: 1 } 50%, 100% { opacity: .2 } }
     @media (prefers-reduced-motion: reduce) {
-      .packet, .detect, .check, .scan { animation: none }
+      .packet, .detect, .check, .scan, .mitre, .flash { animation: none }
       .scan, .packet { opacity: 0 }
     }
   </style>
@@ -61,15 +65,24 @@
   </g>
   <path d="M172 133h52" stroke="#42786e" stroke-dasharray="3 4"/>
   <circle class="packet" cx="178" cy="133" r="4" fill="#00e676"/>
+  <circle class="packet" cx="178" cy="133" r="4" fill="#ff5f57" style="animation-delay:-1.5s"/>
 
   <rect x="224" y="78" width="146" height="110" rx="9"
         fill="#142e30" stroke="#4d8c7b"/>
-  <text class="detect" x="238" y="108" font-family="monospace" font-size="14" fill="#00e676">3 attacks found</text>
+  <text class="detect flash" x="238" y="108" font-family="monospace" font-size="14" fill="#00e676">3 attacks found</text>
   <text class="detect" x="238" y="132" font-family="monospace" font-size="13" fill="#e9eff6">failed logins</text>
   <text class="detect" x="238" y="154" font-family="monospace" font-size="13" fill="#e9eff6">brute-force</text>
   <text class="detect" x="238" y="176" font-family="monospace" font-size="13" fill="#e9eff6">PowerShell exec</text>
 
-  <text x="22" y="222" class="small">3-machine VMware lab → MITRE ATT&amp;CK</text>
+  <g font-family="monospace" font-size="11">
+    <rect class="mitre m1" x="22" y="196" width="104" height="20" rx="10" fill="#00e676" opacity=".2"/>
+    <text x="32" y="210" fill="#00e676">T1110 Brute Force</text>
+    <rect class="mitre m2" x="134" y="196" width="110" height="20" rx="10" fill="#00a0e3" opacity=".2"/>
+    <text x="144" y="210" fill="#8ce5d0">T1059 PowerShell</text>
+    <rect class="mitre m3" x="252" y="196" width="118" height="20" rx="10" fill="#ff5f57" opacity=".2"/>
+    <text x="262" y="210" fill="#ff8a80">T1078 Valid Acct</text>
+  </g>
+  <text x="22" y="240" class="small">3-machine VMware lab → MITRE ATT&amp;CK</text>
 
   <!-- Phishing Email Triage -->
   <rect x="408" y="2" width="390" height="246" rx="16"
@@ -83,7 +96,7 @@
   <g font-family="monospace" font-size="14">
     <text class="check" x="430" y="140" fill="#00e676">SPF ✓</text>
     <text class="check" x="510" y="140" fill="#00e676">DKIM ✓</text>
-    <text class="check" x="600" y="140" fill="#ff5f57">DMARC ✕</text>
+    <text class="check flash" x="600" y="140" fill="#ff5f57">DMARC ✕ FAIL</text>
   </g>
   <rect class="scan" x="430" y="150" width="346" height="5" fill="#00e676" opacity=".7"/>
 
@@ -95,4 +108,5 @@
   </g>
 
   <text x="430" y="222" class="small">4 artifact types · sample emails · verdict documented</text>
+  <text x="430" y="240" font-family="monospace" font-size="13" fill="#ff5f57" class="flash">⚠ PHISHING — quarantine &amp; report</text>
 </svg>

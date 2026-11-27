@@ -13,29 +13,35 @@
     .num { font: 700 20px monospace; fill: #eafff3; }
     .small { font: 13px monospace; fill: #9fb3c8; }
 
-    .bar { animation: grow 4s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
+    .bar { animation: grow 2s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
     @keyframes grow {
       0%, 100% { transform: scaleY(.45); }
       50% { transform: scaleY(1); }
     }
-    .bar2 { animation-delay: -.7s; }
-    .bar3 { animation-delay: -1.4s; }
+    .bar2 { animation-delay: -.35s; }
+    .bar3 { animation-delay: -.7s; }
+    .barAlert { animation: flash 1s step-end infinite; }
+    @keyframes flash { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
 
-    .verdict { opacity: 0; animation: show 6s step-end infinite; }
+    .verdict { opacity: 0; animation: show 3s step-end infinite; }
     .v1 { animation-name: v1; }
     .v2 { animation-name: v2; }
     @keyframes v1 { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
     @keyframes v2 { 0%, 74% { opacity: 0; } 75%, 100% { opacity: 1; } }
+    .pulse { animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
 
-    .scan { animation: scan 6s ease-in-out infinite; }
+    .scan { animation: scan 3s ease-in-out infinite; }
     @keyframes scan {
-      0%, 8% { transform: translateY(0); opacity: .8; }
-      42% { transform: translateY(96px); opacity: .8; }
+      0%, 8% { transform: translateY(0); opacity: .9; }
+      42% { transform: translateY(96px); opacity: .9; }
       48%, 100% { transform: translateY(96px); opacity: 0; }
     }
+    .rowFlash { animation: rowflash 3s ease-in-out infinite; }
+    @keyframes rowflash { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .bar, .verdict, .scan { animation: none; }
+      .bar, .verdict, .scan, .pulse, .rowFlash, .barAlert { animation: none; }
       .verdict { opacity: 1; }
       .scan { opacity: 0; }
     }
@@ -51,9 +57,9 @@
     <rect class="bar" x="40" y="110" width="34" height="80" rx="4" fill="#00e676"/>
     <rect class="bar bar2" x="92" y="110" width="34" height="80" rx="4" fill="#8ce5d0"/>
     <rect class="bar bar3" x="144" y="110" width="34" height="80" rx="4" fill="#00a0e3"/>
-    <rect x="196" y="170" width="34" height="20" rx="4" fill="#ff5f57"/>
+    <rect class="barAlert" x="196" y="170" width="34" height="20" rx="4" fill="#ff5f57"/>
   </g>
-  <text class="num" x="24" y="216">2,083,056 events</text>
+  <text class="num pulse" x="24" y="216">2,083,056 events</text>
   <text class="small" x="240" y="216">4624: 427 · 4625: 3</text>
 
   <!-- SOC Alert Investigation -->
@@ -63,7 +69,7 @@
   <text class="label" x="430" y="66" fill="#8ce5d0">Splunk · Wazuh · Incident report</text>
 
   <g font-family="monospace" font-size="14">
-    <rect x="430" y="84" width="346" height="30" rx="7" fill="#142e30"/>
+    <rect class="rowFlash" x="430" y="84" width="346" height="30" rx="7" fill="#142e30"/>
     <text x="444" y="104" fill="#e9eff6">4625 failed logon — host-02</text>
     <rect x="430" y="122" width="346" height="30" rx="7" fill="#142e30"/>
     <text x="444" y="142" fill="#e9eff6">4624 logon — analyst-01</text>
@@ -72,6 +78,6 @@
   </g>
   <rect class="scan" x="430" y="84" width="346" height="6" fill="#00e676" opacity=".7"/>
 
-  <text class="verdict v1" x="430" y="216" font-family="monospace" font-size="15" fill="#00e676">TP ✓ escalate to L2</text>
+  <text class="verdict v1 pulse" x="430" y="216" font-family="monospace" font-size="15" fill="#00e676">TP ✓ escalate to L2</text>
   <text class="verdict v2" x="640" y="216" font-family="monospace" font-size="15" fill="#8ce5d0">FP ✕ close &amp; document</text>
 </svg>
