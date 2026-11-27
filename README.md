@@ -89,7 +89,7 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
   </tr>
 </table>
 
-**[Visit my portfolio ↗](https://dsouzaglen.github.io/Glen_portfolio/)**
+[![Visit my portfolio — Glen Jude Dsouza, SOC Analyst (L1)](./visit-portfolio.svg)](https://dsouzaglen.github.io/Glen_portfolio/)
 
 ![Animated SOC divider](./soc-divider.svg)
 
