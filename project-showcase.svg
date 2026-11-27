@@ -13,7 +13,9 @@
     .num { font: 700 20px monospace; fill: #eafff3; }
     .small { font: 13px monospace; fill: #9fb3c8; }
 
-    .bar { animation: grow 2s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
+    .bar { animation: grow 1.5s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
+    @keyframes march { to { stroke-dashoffset: -32; } }
+    .frame { animation: march 1.8s linear infinite; }
     @keyframes grow {
       0%, 100% { transform: scaleY(.45); }
       50% { transform: scaleY(1); }
@@ -49,7 +51,7 @@
 
   <!-- SOC Monitoring Dashboard — BOTS v3 -->
   <rect x="2" y="2" width="390" height="236" rx="16"
-        fill="#0a1622" stroke="#1d3a4a"/>
+        fill="#0a1622" stroke="#00e676" stroke-width="2" stroke-dasharray="16 16" class="frame"/>
   <text class="heading" x="24" y="42">SOC Monitoring Dashboard</text>
   <text class="label" x="24" y="66" fill="#8ce5d0">Splunk · BOTS v3 · 4-panel</text>
 
@@ -64,7 +66,7 @@
 
   <!-- SOC Alert Investigation -->
   <rect x="408" y="2" width="390" height="236" rx="16"
-        fill="#0d1a12" stroke="#1d3a4a"/>
+        fill="#0d1a12" stroke="#00e676" stroke-width="2" stroke-dasharray="16 16" class="frame"/>
   <text class="heading" x="430" y="42">Alert Investigation</text>
   <text class="label" x="430" y="66" fill="#8ce5d0">Splunk · Wazuh · Incident report</text>
 

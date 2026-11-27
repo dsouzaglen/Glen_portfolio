@@ -68,6 +68,8 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
 
 ![SOC Monitoring Dashboard grows to 2,083,056 events while an alert queue is triaged into true-positive and false-positive verdicts](./project-showcase.svg)
 
+![Animated frame for the real Splunk BOTS v3 dashboard screenshot — 2,083,056 events, 4624: 427, 4625: 3, syslog 283,976 on top, 4-panel dashboard](./projects/splunk-bots-v3/dashboard-frame.svg)
+
 ![Windows Attack Detection Lab maps three lab attacks to MITRE ATT&CK while a phishing email is checked against SPF, DKIM and DMARC](./soc-lab-showcase.svg)
 
 ![Animated SOC divider](./soc-divider.svg)

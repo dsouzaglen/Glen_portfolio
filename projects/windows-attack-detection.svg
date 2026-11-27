@@ -1,14 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#0b1f2e"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d3a4a" stroke-width="1" opacity="0.5"/></pattern></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Windows Attack Detection Lab — Wazuh, Sysmon, Suricata</title>
+<desc id="desc">An animated SOC console: Kali Linux generates three lab attacks against Metasploitable 2, Wazuh detects them from endpoint telemetry, and findings map to MITRE ATT&amp;CK. Lab project, three-machine VMware lab.</desc>
+<style>
+  .title { font: 800 52px system-ui, sans-serif; fill: #fff; }
+  .sub { font: 24px system-ui, sans-serif; fill: #8ce5d0; }
+  .mono { font: 20px monospace; fill: #9fb3c8; }
+  .small { font: 16px monospace; fill: #5b7186; }
+  .chip { font: 700 17px monospace; }
+  .border { animation: march 2.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -48; } }
+  .glowFrame { animation: framePulse 2s ease-in-out infinite; }
+  @keyframes framePulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  .scan { animation: sweep 5s ease-in-out infinite; }
+  @keyframes sweep { 0%,10% { transform: translateY(0); opacity: 0; } 16% { opacity: .9; } 70% { transform: translateY(560px); opacity: .9; } 78%,100% { transform: translateY(560px); opacity: 0; } }
+  .halo { animation: halo 2s ease-in-out infinite; }
+  @keyframes halo { 0%,100% { opacity: .25; } 50% { opacity: .9; } }
+  .packet { animation: hop 2.5s linear infinite; }
+  .packet2 { animation-delay: -.8s; } .packet3 { animation-delay: -1.6s; }
+  @keyframes hop { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(760px); opacity: 0; } }
+  .flash { animation: flash 1s step-end infinite; }
+  @keyframes flash { 0%,49% { opacity: 1; } 50%,100% { opacity: .2; } }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  .mitre { animation: mitre 3s ease-in-out infinite; }
+  .m1 { animation-delay: 0s; } .m2 { animation-delay: -.6s; } .m3 { animation-delay: -1.2s; }
+  @keyframes mitre { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  .bar { animation: grow 2s ease-in-out infinite; transform-origin: bottom; transform-box: fill-box; }
+  @keyframes grow { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .border, .glowFrame, .scan, .halo, .packet, .flash, .pulse, .mitre, .bar { animation: none; }
+    .scan { opacity: 0; } .packet { opacity: 0; }
+  }
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#0b1f2e"/></linearGradient>
+  <linearGradient id="scanGrad" x1="0" x2="1"><stop offset="0" stop-color="#00e676" stop-opacity="0"/><stop offset=".5" stop-color="#00e676" stop-opacity=".9"/><stop offset="1" stop-color="#00e676" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d3a4a" stroke-width="1" opacity="0.5"/></pattern>
+  <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="4"/></filter>
+  <radialGradient id="nodeGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00e676" stop-opacity=".55"/><stop offset="1" stop-color="#00e676" stop-opacity="0"/></radialGradient>
+</defs>
 <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
-<rect x="40" y="40" width="1120" height="595" rx="16" fill="#0a1622" stroke="#00e676" stroke-opacity="0.6" stroke-width="2"/>
+<rect class="glowFrame" x="40" y="40" width="1120" height="595" rx="16" fill="none" stroke="#00e676" stroke-width="4" filter="url(#glow)"/>
+<rect class="border" x="40" y="40" width="1120" height="595" rx="16" fill="#0a1622" stroke="#00e676" stroke-width="2" stroke-dasharray="24 24"/>
+<rect class="scan" x="40" y="40" width="1120" height="4" fill="url(#scanGrad)"/>
 <circle cx="80" cy="78" r="8" fill="#ff5f57"/><circle cx="108" cy="78" r="8" fill="#febc2e"/><circle cx="136" cy="78" r="8" fill="#28c840"/>
 <text x="170" y="84" font-family="monospace" font-size="18" fill="#7d90a3">glen@soc-lab: ~/attack-lab</text>
+<g transform="translate(1000 62)">
+  <rect x="0" y="0" width="130" height="28" rx="14" fill="#ff5f57" class="flash"/>
+  <text x="65" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fff">3 ATTACKS</text>
+</g>
 <text x="70" y="150" font-family="monospace" font-size="20" fill="#00e676" letter-spacing="3">LAB PROJECT</text>
-<text x="70" y="215" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">Windows Attack Detection</text>
-<text x="70" y="260" font-family="Arial, sans-serif" font-size="24" fill="#8ce5d0">Wazuh  ·  Sysmon  ·  Suricata</text>
-<text x="70" y="300" font-family="monospace" font-size="20" fill="#9fb3c8">$ lab: ubuntu-wazuh  kali  metasploitable2</text><text x="70" y="334" font-family="monospace" font-size="20" fill="#9fb3c8">$ monitor endpoint telemetry</text><text x="70" y="368" font-family="monospace" font-size="20" fill="#9fb3c8">$ map findings -&gt; MITRE ATT&amp;CK</text>
-<rect x="70" y="540" width="220" height="48" rx="24" fill="none" stroke="#00e676" stroke-width="2"/><text x="180" y="571" text-anchor="middle" font-family="monospace" font-size="18" fill="#00e676">SOC LAB</text>
-<text x="1130" y="620" text-anchor="end" font-family="monospace" font-size="16" fill="#5b7186">dsouzaglen.github.io/Glen_portfolio</text>
+<text class="title" x="70" y="215">Windows Attack Detection</text>
+<text class="sub" x="70" y="258">Wazuh  ·  Sysmon  ·  Suricata</text>
+<g font-family="monospace" font-size="18" text-anchor="middle">
+  <g transform="translate(190 350)">
+    <circle class="halo" r="58" fill="url(#nodeGlow)"/>
+    <circle r="42" fill="#142e30" stroke="#00e676" stroke-width="2"/>
+    <text y="6" fill="#e9eff6">Kali</text>
+    <text y="100" fill="#7d90a3">attack</text>
+  </g>
+  <g transform="translate(570 350)">
+    <circle class="halo" r="58" fill="url(#nodeGlow)" style="animation-delay:-.7s"/>
+    <circle r="42" fill="#142e30" stroke="#00a0e3" stroke-width="2"/>
+    <text y="6" fill="#e9eff6">Wazuh</text>
+    <text y="100" fill="#7d90a3">detect</text>
+  </g>
+  <g transform="translate(950 350)">
+    <circle class="halo" r="58" fill="url(#nodeGlow)" style="animation-delay:-1.4s"/>
+    <circle r="42" fill="#142e30" stroke="#ff5f57" stroke-width="2"/>
+    <text y="6" fill="#e9eff6">Metasploitable 2</text>
+    <text y="100" fill="#7d90a3">target</text>
+  </g>
+</g>
+<line x1="232" y1="350" x2="528" y2="350" stroke="#42786e" stroke-width="2" stroke-dasharray="4 6"/>
+<line x1="612" y1="350" x2="908" y2="350" stroke="#42786e" stroke-width="2" stroke-dasharray="4 6"/>
+<circle class="packet" cx="232" cy="350" r="6" fill="#00e676" filter="url(#glow)"/>
+<circle class="packet packet2" cx="232" cy="350" r="6" fill="#ff5f57" filter="url(#glow)"/>
+<circle class="packet packet3" cx="612" cy="350" r="6" fill="#00a0e3" filter="url(#glow)"/>
+<g font-family="monospace" font-size="18">
+  <text x="70" y="500" fill="#e9eff6">failed logins · brute-force · PowerShell exec</text>
+  <text class="flash" x="70" y="532" fill="#ff5f57">⚠ 3 attacks found — endpoint telemetry → MITRE ATT&amp;CK</text>
+</g>
+<g font-family="monospace" font-size="15">
+  <rect class="mitre m1" x="70" y="552" width="190" height="34" rx="17" fill="#00e676" opacity=".2"/>
+  <text x="86" y="575" fill="#00e676">T1110 Brute Force</text>
+  <rect class="mitre m2" x="280" y="552" width="200" height="34" rx="17" fill="#00a0e3" opacity=".2"/>
+  <text x="296" y="575" fill="#8ce5d0">T1059 PowerShell</text>
+  <rect class="mitre m3" x="500" y="552" width="200" height="34" rx="17" fill="#ff5f57" opacity=".2"/>
+  <text x="516" y="575" fill="#ff8a80">T1078 Valid Account</text>
+</g>
+<text x="1130" y="620" text-anchor="end" font-family="monospace" font-size="16" fill="#5b7186">3-machine VMware lab · dsouzaglen.github.io/Glen_portfolio</text>
 </svg>

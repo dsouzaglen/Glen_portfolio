@@ -16,11 +16,16 @@
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .flash { animation: flash 1s step-end infinite; }
     @keyframes flash { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
-    @media (prefers-reduced-motion: reduce) { .line { opacity: 1; animation: none; } }
+    .replay { animation: replay 14s linear infinite; }
+    @keyframes replay { 0% { opacity: 0; } 4%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    .termscan { animation: tscan 7s linear infinite; }
+    @keyframes tscan { from { transform: translateY(30px); } to { transform: translateY(210px); } }
+    @media (prefers-reduced-motion: reduce) { .line { opacity: 1; animation: none; } .replay, .termscan { animation: none; } }
   </style>
   <rect width="960" height="220" rx="16" fill="#050d14" stroke="#1d3a4a"/>
   <circle cx="28" cy="22" r="6" fill="#ff5f57"/><circle cx="50" cy="22" r="6" fill="#ffbd2e"/><circle cx="72" cy="22" r="6" fill="#00e676"/>
   <text x="480" y="27" text-anchor="middle" fill="#7d90a3" font-family="monospace" font-size="13">glen@soc-lab — splunk · wazuh</text>
+  <g class="replay">
   <text class="line l1 p" x="24" y="58">$ splunk search 'index=botsv3 EventCode=4624 OR EventCode=4625 | stats count by EventCode'</text>
   <text class="line l2 o" x="24" y="84">4624  427  successful logons</text>
   <text class="line l3 r" x="24" y="110">4625  3    failed logons  ⚠ investigate</text>
@@ -30,4 +35,6 @@
   <text class="line l7 p" x="24" y="212">$</text>
   <rect class="cursor" x="44" y="200" width="9" height="16" fill="#00e676"/>
   <text class="line l8 flash" x="760" y="110" font-family="monospace" font-size="13" fill="#ff5f57">● ALERT</text>
+  </g>
+  <rect class="termscan" x="0" y="30" width="960" height="3" fill="#00e676" opacity=".25"/>
 </svg>

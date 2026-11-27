@@ -1,14 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#0b1f2e"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d3a4a" stroke-width="1" opacity="0.5"/></pattern></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">SOC Alert Investigation — Splunk and Wazuh</title>
+<desc id="desc">An animated SOC console: alerts arrive, are triaged into true-positive and false-positive verdicts, and documented in a four-part incident report. Lab project, Splunk and Wazuh.</desc>
+<style>
+  .title { font: 800 52px system-ui, sans-serif; fill: #fff; }
+  .sub { font: 24px system-ui, sans-serif; fill: #8ce5d0; }
+  .mono { font: 20px monospace; fill: #9fb3c8; }
+  .small { font: 16px monospace; fill: #5b7186; }
+  .chip { font: 700 17px monospace; }
+  .border { animation: march 2.4s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -48; } }
+  .glowFrame { animation: framePulse 2s ease-in-out infinite; }
+  @keyframes framePulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  .scan { animation: sweep 5s ease-in-out infinite; }
+  @keyframes sweep { 0%,10% { transform: translateY(0); opacity: 0; } 16% { opacity: .9; } 70% { transform: translateY(560px); opacity: .9; } 78%,100% { transform: translateY(560px); opacity: 0; } }
+  .packet { animation: travel 2.5s linear infinite; }
+  .packet2 { animation-delay: -.8s; } .packet3 { animation-delay: -1.6s; }
+  @keyframes travel { 0% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(1040px); opacity: 0; } }
+  .flash { animation: flash 1s step-end infinite; }
+  @keyframes flash { 0%,49% { opacity: 1; } 50%,100% { opacity: .2; } }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  .row { animation: rowCycle 4.5s ease-in-out infinite; }
+  .row2 { animation-delay: -1.5s; } .row3 { animation-delay: -3s; }
+  @keyframes rowCycle { 0%,100% { opacity: .55; } 33% { opacity: 1; } }
+  .verdict { animation: verdict 4.5s step-end infinite; }
+  .v1 { animation-name: verdict1; } .v2 { animation-name: verdict2; }
+  @keyframes verdict1 { 0%,49% { opacity: 0; } 50%,100% { opacity: 1; } }
+  @keyframes verdict2 { 0%,74% { opacity: 0; } 75%,100% { opacity: 1; } }
+  .shimmer { animation: shimmer 3s linear infinite; }
+  @keyframes shimmer { 0% { stop-color: #00e676; } 50% { stop-color: #00a0e3; } 100% { stop-color: #00e676; } }
+  @media (prefers-reduced-motion: reduce) {
+    .border, .glowFrame, .scan, .packet, .flash, .pulse, .row, .verdict, .shimmer { animation: none; }
+    .verdict, .scan { opacity: 1; } .packet { opacity: 0; }
+  }
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#0b1f2e"/></linearGradient>
+  <linearGradient id="scanGrad" x1="0" x2="1"><stop offset="0" stop-color="#00e676" stop-opacity="0"/><stop offset=".5" stop-color="#00e676" stop-opacity=".9"/><stop offset="1" stop-color="#00e676" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d3a4a" stroke-width="1" opacity="0.5"/></pattern>
+  <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
 <rect width="1200" height="675" fill="url(#bg)"/><rect width="1200" height="675" fill="url(#grid)"/>
-<rect x="40" y="40" width="1120" height="595" rx="16" fill="#0a1622" stroke="#00e676" stroke-opacity="0.6" stroke-width="2"/>
+<rect class="glowFrame" x="40" y="40" width="1120" height="595" rx="16" fill="none" stroke="#00e676" stroke-width="4" filter="url(#glow)"/>
+<rect class="border" x="40" y="40" width="1120" height="595" rx="16" fill="#0a1622" stroke="#00e676" stroke-width="2" stroke-dasharray="24 24"/>
+<rect class="scan" x="40" y="40" width="1120" height="4" fill="url(#scanGrad)"/>
 <circle cx="80" cy="78" r="8" fill="#ff5f57"/><circle cx="108" cy="78" r="8" fill="#febc2e"/><circle cx="136" cy="78" r="8" fill="#28c840"/>
 <text x="170" y="84" font-family="monospace" font-size="18" fill="#7d90a3">glen@soc-lab: ~/alert-triage</text>
+<g transform="translate(1000 62)">
+  <rect x="0" y="0" width="130" height="28" rx="14" fill="#ff5f57" class="flash"/>
+  <text x="65" y="20" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fff">⚠ ALERT</text>
+</g>
 <text x="70" y="150" font-family="monospace" font-size="20" fill="#00e676" letter-spacing="3">LAB PROJECT</text>
-<text x="70" y="215" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff">SOC Alert Investigation</text>
-<text x="70" y="260" font-family="Arial, sans-serif" font-size="24" fill="#8ce5d0">Splunk  ·  Wazuh  ·  Incident Report</text>
-<text x="70" y="300" font-family="monospace" font-size="20" fill="#9fb3c8">$ triage --siem splunk wazuh</text><text x="70" y="334" font-family="monospace" font-size="20" fill="#9fb3c8">$ validate true-positive / false-positive</text><text x="70" y="368" font-family="monospace" font-size="20" fill="#9fb3c8">$ document evidence  findings  containment</text>
-<rect x="70" y="540" width="220" height="48" rx="24" fill="none" stroke="#00e676" stroke-width="2"/><text x="180" y="571" text-anchor="middle" font-family="monospace" font-size="18" fill="#00e676">SOC LAB</text>
+<text class="title" x="70" y="215">SOC Alert Investigation</text>
+<text class="sub" x="70" y="258">Splunk  ·  Wazuh  ·  Incident Report</text>
+<g font-family="monospace" font-size="19">
+  <rect class="row" x="70" y="282" width="720" height="34" rx="7" fill="#142e30"/>
+  <text x="86" y="305" fill="#e9eff6">4625 failed logon — host-02 ⚠ investigate</text>
+  <rect class="row row2" x="70" y="324" width="720" height="34" rx="7" fill="#142e30"/>
+  <text x="86" y="347" fill="#e9eff6">4624 logon — analyst-01 · validate TP / FP</text>
+  <rect class="row row3" x="70" y="366" width="720" height="34" rx="7" fill="#142e30"/>
+  <text x="86" y="389" fill="#e9eff6">Sysmon process — powershell · build timeline</text>
+</g>
+<circle class="packet" cx="70" cy="440" r="6" fill="#00e676" filter="url(#glow)"/>
+<circle class="packet packet2" cx="70" cy="440" r="6" fill="#00a0e3" filter="url(#glow)"/>
+<circle class="packet packet3" cx="70" cy="440" r="6" fill="#ff5f57" filter="url(#glow)"/>
+<text x="70" y="462" font-family="monospace" font-size="16" fill="#5b7186">alerts travelling: splunk · wazuh → triage → report</text>
+<text class="verdict v1 pulse" x="70" y="520" font-family="monospace" font-size="20" fill="#00e676">TP ✓ escalate to L2</text>
+<text class="verdict v2" x="430" y="520" font-family="monospace" font-size="20" fill="#8ce5d0">FP ✕ close &amp; document</text>
+<g font-family="monospace" font-size="17">
+  <rect class="pulse" x="70" y="545" width="180" height="42" rx="21" fill="none" stroke="#00e676" stroke-width="2"/>
+  <text class="chip" x="160" y="572" text-anchor="middle" fill="#00e676">2 SIEM PLATFORMS</text>
+  <rect class="pulse" x="270" y="545" width="180" height="42" rx="21" fill="none" stroke="#00a0e3" stroke-width="2" style="animation-delay:-.5s"/>
+  <text class="chip" x="360" y="572" text-anchor="middle" fill="#8ce5d0">2 LOG SOURCES</text>
+  <rect class="pulse" x="470" y="545" width="190" height="42" rx="21" fill="none" stroke="#00e676" stroke-width="2" style="animation-delay:-1s"/>
+  <text class="chip" x="565" y="572" text-anchor="middle" fill="#00e676">4-PART REPORTS</text>
+</g>
 <text x="1130" y="620" text-anchor="end" font-family="monospace" font-size="16" fill="#5b7186">dsouzaglen.github.io/Glen_portfolio</text>
 </svg>

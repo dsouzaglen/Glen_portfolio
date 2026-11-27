@@ -12,11 +12,13 @@
     .title { font: 700 22px system-ui, sans-serif; fill: #f3f7fc }
     .sub { font: 14px system-ui, sans-serif; fill: #bac7d6 }
     .small { font: 13px monospace; fill: #c8d6df }
-    .packet { animation: transfer 3s ease-in-out infinite }
-    .detect { animation: detect 3s ease infinite }
+    .packet { animation: transfer 2s ease-in-out infinite }
+    .detect { animation: detect 2s ease infinite }
     .check { animation: check 3s ease infinite }
     .scan { animation: sweep 3s ease-in-out infinite }
-    .mitre { animation: mitre 3s ease-in-out infinite }
+    .mitre { animation: mitre 2s ease-in-out infinite }
+    .frame { animation: march 1.8s linear infinite; }
+    @keyframes march { to { stroke-dashoffset: -32; } }
     .m1 { animation-delay: 0s } .m2 { animation-delay: -.6s } .m3 { animation-delay: -1.2s }
     .flash { animation: flash 1s step-end infinite }
     @keyframes transfer {
@@ -51,7 +53,7 @@
 
   <!-- Windows Attack Detection Lab -->
   <rect x="2" y="2" width="390" height="246" rx="16"
-        fill="#0a1622" stroke="#1d3a4a"/>
+        fill="#0a1622" stroke="#00e676" stroke-width="2" stroke-dasharray="16 16" class="frame"/>
   <text x="22" y="39" class="title">Windows Attack Detection</text>
   <text x="22" y="62" class="sub">Wazuh · Sysmon · Suricata</text>
 
@@ -86,7 +88,7 @@
 
   <!-- Phishing Email Triage -->
   <rect x="408" y="2" width="390" height="246" rx="16"
-        fill="#0d1a12" stroke="#1d3a4a"/>
+        fill="#0d1a12" stroke="#00e676" stroke-width="2" stroke-dasharray="16 16" class="frame"/>
   <text x="430" y="39" class="title">Phishing Triage</text>
   <text x="430" y="62" class="sub">Python · Streamlit · IOC enrichment</text>
 

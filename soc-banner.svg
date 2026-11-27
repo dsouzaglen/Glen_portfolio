@@ -82,9 +82,12 @@
     <rect width="960" height="380" fill="url(#space)"/>
     <rect width="960" height="380" fill="url(#grid)"/>
 
-    <!-- Sweeping scan line across the whole banner -->
+    <!-- Sweeping scan lines across the whole banner -->
     <rect x="0" y="0" width="60" height="380" fill="url(#scanGrad)" opacity=".35">
-      <animate attributeName="x" values="-60;960;-60" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="-60;960;-60" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="900" y="0" width="40" height="380" fill="#ff5f57" opacity=".12">
+      <animate attributeName="x" values="960;-40;960" dur="5s" begin="-2.5s" repeatCount="indefinite"/>
     </rect>
 
     <!-- Flashing LIVE SOC badge -->
