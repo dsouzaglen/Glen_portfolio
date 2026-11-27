@@ -1,6 +1,8 @@
-# BOTS v3 SOC Monitoring Dashboard
+# SOC Monitoring Dashboard — Splunk, BOTS v3
 
-A seven-panel Splunk Enterprise dashboard for Windows authentication monitoring and Level 1 triage, built using the historical [Boss of the SOC v3 practice dataset](https://github.com/splunk/botsv3).
+**Lab project** — lab practice, not production experience.
+
+A 4-panel Splunk Enterprise dashboard for Windows authentication monitoring and Level 1 triage, built using the historical [Boss of the SOC v3 practice dataset](https://github.com/splunk/botsv3).
 
 ![Overview with event counts and Windows authentication charts](overview.jpg)
 
