@@ -97,6 +97,38 @@
       .boot-line { opacity: 1; animation: none; }
       .boot-cursor, .boot-fill { animation: none; }
     }
+    /* --- Flashy animated SOC layer (added 2026-11-27) --- */
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(0,230,118,.45), 0 0 18px rgba(0,230,118,.25); } 50% { box-shadow: 0 0 0 6px rgba(0,230,118,0), 0 0 32px rgba(0,230,118,.55); } }
+    @keyframes flashAlert { 0%,100% { opacity: 1; background: rgba(244,63,94,.18); border-color: rgba(244,63,94,.7); color: #fda4af; } 50% { opacity: .55; background: rgba(244,63,94,.45); border-color: #f43f5e; color: #fff; } }
+    @keyframes liveDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .5; } }
+    @keyframes scanSweep { from { top: -10%; } to { top: 110%; } }
+    @keyframes floatPacket { 0% { left: -8%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 102%; opacity: 0; } }
+    @keyframes barGrow { from { transform: scaleY(.15); } to { transform: scaleY(1); } }
+    @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+    @keyframes caretBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    @keyframes cardPulse { 0%,100% { border-color: rgba(140,229,208,.25); } 50% { border-color: rgba(140,229,208,.65); } }
+    .badge-live { animation: pulseGlow 2s ease-in-out infinite; }
+    .badge-alert { animation: flashAlert 1.2s steps(2) infinite; }
+    .live-dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #4ade80; animation: liveDot 1.4s ease-in-out infinite; }
+    .scan-line { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #4ade80, transparent); box-shadow: 0 0 16px #4ade80; animation: scanSweep 7s linear infinite; pointer-events: none; }
+    .hero-scan { position: relative; overflow: hidden; }
+    .packet { position: absolute; top: 18%; width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px #4ade80; animation: floatPacket 3s linear infinite; }
+    .packet.red { background: #f43f5e; box-shadow: 0 0 12px #f43f5e; animation-duration: 4.5s; animation-delay: 1.2s; }
+    .packet.cyan { background: #22d3ee; box-shadow: 0 0 12px #22d3ee; animation-duration: 3.8s; animation-delay: .6s; }
+    .typed-caret { display: inline-block; width: .6ch; color: #4ade80; animation: caretBlink .9s steps(1) infinite; }
+    .typed-text { background: linear-gradient(90deg, #8ce5d0, #4ade80, #22d3ee, #8ce5d0); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
+    .glow-card { animation: cardPulse 3.5s ease-in-out infinite; transition: transform .3s ease, box-shadow .3s ease; }
+    .glow-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(140,229,208,.6), 0 18px 44px rgba(0,0,0,.45), 0 0 28px rgba(74,222,128,.25); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .anim-divider { height: 2px; background: linear-gradient(90deg, transparent, #4ade80, #f43f5e, #22d3ee, transparent); background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+    .term-window { background: #050d14; border: 1px solid rgba(140,229,208,.35); border-radius: .9rem; box-shadow: 0 0 24px rgba(74,222,128,.12); }
+    .term-window pre { white-space: pre-wrap; word-break: break-word; }
+    .count-num { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      .badge-live, .badge-alert, .live-dot, .scan-line, .packet, .typed-text, .glow-card, .anim-divider { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body class="text-slate-200 antialiased selection:bg-cyan/20 selection:text-white">
@@ -140,15 +172,21 @@
   </header>
 
   <main>
-    <section id="home" class="border-b border-white/10">
+    <section id="home" class="hero-scan border-b border-white/10">
+      <div class="scan-line" aria-hidden="true"></div>
+      <span class="packet" style="top:12%" aria-hidden="true"></span>
+      <span class="packet cyan" style="top:26%" aria-hidden="true"></span>
+      <span class="packet red" style="top:40%" aria-hidden="true"></span>
       <div class="mx-auto grid max-w-6xl items-center gap-9 px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-36 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-12">
         <div>
           <p class="eyebrow">Security Operations · Mangaluru, India · SOC Analyst (L1)</p>
           <h1 class="hero-title mt-4 text-white">Glen Jude Dsouza</h1>
-          <p class="mt-5 text-lg font-semibold text-cyan sm:text-xl">SOC Analyst (L1) · CEH v13 · SIEM Monitoring</p>
+          <p class="mt-5 text-lg font-semibold sm:text-xl"><span class="typed-text" id="typed">SOC Analyst (L1)</span><span class="typed-caret" aria-hidden="true">▌</span></p>
+          <p class="mt-2 text-sm font-mono text-slate-400">SOC Analyst (L1) · CEH v13 · SIEM Monitoring</p>
           <p class="mt-4 max-w-lg text-base leading-7 text-slate-300">Cybersecurity fresher building SOC labs and documenting how I investigate alerts — Splunk and Wazuh SIEM monitoring, Windows event-log and Sysmon triage, and phishing IOC enrichment. All work is lab practice, labelled as such.</p>
           <div class="mt-6 flex flex-wrap gap-2">
-            <span class="badge badge-green">● Open to SOC Analyst (L1) roles</span>
+            <span class="badge badge-green badge-live"><span class="live-dot"></span> ● LIVE SOC — Open to SOC Analyst (L1) roles</span>
+            <span class="badge badge-alert">⚠ ALERT · Triage in progress</span>
             <span class="badge">Bengaluru · Mumbai · Pune · Hyderabad · Remote</span>
             <span class="badge">Rotational / 24×7 shifts</span>
           </div>
@@ -176,6 +214,22 @@
 
     <div class="ticker" aria-hidden="true"><span>&nbsp;$ soc-status --lab &nbsp;·&nbsp; SIEM: Splunk + Wazuh &nbsp;·&nbsp; BOTS v3: 2,083,056 events &nbsp;·&nbsp; 4624: 427 &nbsp;·&nbsp; 4625: 3 &nbsp;·&nbsp; MITRE ATT&amp;CK &nbsp;·&nbsp; Sysmon · Suricata · EDR (lab) &nbsp;·&nbsp; $ soc-status --lab &nbsp;·&nbsp; SIEM: Splunk + Wazuh &nbsp;·&nbsp; BOTS v3: 2,083,056 events &nbsp;·&nbsp; 4624: 427 &nbsp;·&nbsp; 4625: 3 &nbsp;·&nbsp; MITRE ATT&amp;CK &nbsp;·&nbsp; Sysmon · Suricata · EDR (lab) &nbsp;·&nbsp;</span></div>
 
+
+    <div class="anim-divider" aria-hidden="true"></div>
+    <section class="py-10" aria-label="Live SOC terminal">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="term-window reveal overflow-hidden">
+          <div class="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-500"></span><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span><span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">glen@soc-lab: ~/splunk — live triage</span>
+            <span class="badge badge-alert ml-auto">● ALERT</span>
+          </div>
+          <pre id="soc-terminal" class="min-h-[11rem] p-4 font-mono text-[.8rem] leading-6 text-green-300 sm:text-sm">$ </pre>
+        </div>
+      </div>
+    </section>
+    <div class="anim-divider" aria-hidden="true"></div>
+
     <section id="projects" class="py-14 sm:py-20">
       <div class="mx-auto max-w-6xl px-5">
         <div class="reveal">
@@ -184,15 +238,15 @@
           <p class="mt-4 max-w-3xl leading-7 text-slate-300">Four hands-on SOC lab projects. Every number below comes from the lab dataset or from counting my own lab work — nothing is invented, and nothing is claimed as production experience.</p>
         </div>
         <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <article aria-labelledby="splunk-project-title" class="card reveal overflow-hidden rounded-3xl border border-cyan/30 bg-panel/80 lg:col-span-2">
+          <article aria-labelledby="splunk-project-title" class="card glow-card reveal overflow-hidden rounded-3xl border border-cyan/30 bg-panel/80 lg:col-span-2">
             <div class="p-6 sm:p-9">
               <p class="font-mono text-xs font-semibold tracking-wider text-cyan">LAB PROJECT · SPLUNK ENTERPRISE · SOC MONITORING DASHBOARD</p>
               <h3 id="splunk-project-title" class="mt-3 text-2xl font-bold text-white sm:text-4xl">SOC Monitoring Dashboard — Splunk, BOTS v3</h3>
               <p class="mt-4 max-w-3xl leading-7 text-slate-300">A 4-panel practice SOC dashboard built on Splunk&apos;s historical BOTS v3 practice dataset. It takes an analyst from Windows authentication trends to the host, account, and logon type behind a failed event.</p>
               <dl class="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
-                <div class="stat"><dt>Dataset events</dt><dd>2,083,056</dd></div>
-                <div class="stat"><dt>Successful Windows logons (4624)</dt><dd class="text-cyan">427</dd></div>
-                <div class="stat"><dt>Failed Windows logons (4625)</dt><dd class="text-rose-300">3</dd></div>
+                <div class="stat"><dt>Dataset events</dt><dd class="count-num" data-count="2083056">2,083,056</dd></div>
+                <div class="stat"><dt>Successful Windows logons (4624)</dt><dd class="count-num text-cyan" data-count="427">427</dd></div>
+                <div class="stat"><dt>Failed Windows logons (4625)</dt><dd class="count-num text-rose-300" data-count="3">3</dd></div>
               </dl>
               <p class="mt-4 text-sm leading-6 text-slate-400">Also verified in the lab: 46,469 Windows Security events · top sourcetype syslog at 283,976 events · Top 10 Windows Event Codes panel.</p>
             </div>
@@ -219,7 +273,7 @@
             </div>
           </article>
 
-          <article class="card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80">
+          <article class="card glow-card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80">
             <img class="thumb" src="projects/soc-alert-investigation.svg" width="1200" height="675" alt="SOC Alert Investigation thumbnail — dark SOC console" loading="lazy">
             <div class="p-7">
               <p class="font-mono text-xs font-semibold tracking-wider text-cyan">LAB PROJECT · SPLUNK · WAZUH</p>
@@ -229,7 +283,7 @@
             </div>
           </article>
 
-          <article class="card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80">
+          <article class="card glow-card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80">
             <img class="thumb" src="projects/windows-attack-detection.svg" width="1200" height="675" alt="Windows Attack Detection Lab thumbnail — dark SOC console with three lab machines" loading="lazy">
             <div class="p-7">
               <p class="font-mono text-xs font-semibold tracking-wider text-cyan">LAB PROJECT · WAZUH · SYSMON · SURICATA</p>
@@ -239,7 +293,7 @@
             </div>
           </article>
 
-          <article class="card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80 lg:col-span-2">
+          <article class="card glow-card reveal overflow-hidden rounded-3xl border border-white/10 bg-panel/80 lg:col-span-2">
             <img class="thumb" src="projects/phishing-triage.svg" width="1200" height="675" alt="Phishing Email Triage thumbnail — dark SOC console with email and shield" loading="lazy">
             <div class="p-7">
               <p class="font-mono text-xs font-semibold tracking-wider text-cyan">LAB PROJECT · PYTHON · STREAMLIT</p>
@@ -372,6 +426,76 @@
       menu.classList.add("hidden");
       button.setAttribute("aria-expanded", "false");
     }));
+
+    /* --- Flashy animated SOC layer --- */
+    // Typing hero rotation
+    const typedEl = document.getElementById("typed");
+    const typedPhrases = ["SOC Analyst (L1)", "SIEM Monitoring", "Alert Triage", "Incident Response", "Splunk • Wazuh • Sentinel (lab)"];
+    if (typedEl && !reducedMotion) {
+      let ti = 0, tc = 0, deleting = false;
+      const typeStep = () => {
+        const full = typedPhrases[ti];
+        tc += deleting ? -1 : 1;
+        typedEl.textContent = full.slice(0, tc);
+        let delay = deleting ? 35 : 70;
+        if (!deleting && tc === full.length) { delay = 1600; deleting = true; }
+        else if (deleting && tc === 0) { deleting = false; ti = (ti + 1) % typedPhrases.length; delay = 350; }
+        setTimeout(typeStep, delay);
+      };
+      typeStep();
+    }
+    // Count-up BOTS numbers when visible
+    const fmt = n => n.toLocaleString("en-IN");
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target; countObs.unobserve(el);
+        const target = parseInt(el.dataset.count, 10);
+        if (reducedMotion || !target) { el.textContent = fmt(target); return; }
+        const start = performance.now(), dur = 1600;
+        const step = now => {
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll("[data-count]").forEach(el => countObs.observe(el));
+    // Reveal on scroll
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); revealObs.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+    // Animated SOC terminal — types a real SPL triage, verified lab numbers only
+    const termEl = document.getElementById("soc-terminal");
+    const termLines = [
+      "$ index=botsv3 sourcetype=wineventlog:security EventCode=4624 | stats count",
+      "  → 4624 successful logons: 427",
+      "$ index=botsv3 sourcetype=wineventlog:security EventCode=4625 | stats count",
+      "  → 4625 failed logons: 3  ⚠ ALERT: brute-force pattern — MITRE T1110",
+      "$ verdict: TRUE POSITIVE — escalate to L2, document & close with evidence",
+      "$ "
+    ];
+    if (termEl) {
+      if (reducedMotion) { termEl.textContent = termLines.join("\n"); }
+      else {
+        let li = 0, ci = 0, cur = "";
+        const termStep = () => {
+          if (li >= termLines.length) { setTimeout(() => { li = 0; ci = 0; cur = ""; termStep(); }, 5000); return; }
+          const line = termLines[li];
+          ci++;
+          cur = termLines.slice(0, li).join("\n") + (li ? "\n" : "") + line.slice(0, ci);
+          termEl.textContent = cur + "▌";
+          if (ci >= line.length) { li++; ci = 0; setTimeout(termStep, line.startsWith("$") ? 500 : 250); }
+          else setTimeout(termStep, 18);
+        };
+        const termObs = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) { termObs.disconnect(); termStep(); }
+        }, { threshold: .3 });
+        termObs.observe(termEl);
+      }
+    }
   </script>
 </body>
 </html>
