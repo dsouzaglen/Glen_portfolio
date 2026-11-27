@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-label="Education and certification: CEH v13 EC-Council 2025, BCA 2021-2024 St. Aloysius Mangaluru, WsCube SOC Analyst Training 6-week October 2026, Hackerschool Bengaluru 2024-2025">
+  <defs>
+    <linearGradient id="certBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1729"/><stop offset="1" stop-color="#050d14"/>
+    </linearGradient>
+    <linearGradient id="certLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e676" stop-opacity="0"/><stop offset=".5" stop-color="#00e676"/><stop offset="1" stop-color="#00e676" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="certTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8ce5d0"/><stop offset="1" stop-color="#ffffff"/>
+      <animate attributeName="x1" values="-1;1" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <style>
+      .chip { fill: #0b1729; stroke: #1e3a4a; stroke-width: 1.5; }
+      .chipGlow { fill: none; stroke: #00e676; stroke-width: 1.5; stroke-dasharray: 14 10; opacity: .7; }
+      .sealRing { fill: none; stroke: #8ce5d0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .title { font: 700 20px 'Fira Code', monospace; fill: url(#certTitle); }
+      .sub { font: 400 13px 'Fira Code', monospace; fill: #94a3b8; }
+      .tag { font: 700 10px 'Fira Code', monospace; fill: #4ade80; letter-spacing: 1px; }
+      .tagRose { font: 700 10px 'Fira Code', monospace; fill: #fda4af; letter-spacing: 1px; }
+      .sealTxt { font: 800 20px 'Fira Code', monospace; fill: #4ade80; text-anchor: middle; }
+      .sealTxtRose { font: 800 20px 'Fira Code', monospace; fill: #fda4af; text-anchor: middle; }
+      .sealTxtCyan { font: 800 20px 'Fira Code', monospace; fill: #67e8f9; text-anchor: middle; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="960" height="300" rx="16" fill="url(#certBg)" stroke="#1e3a4a"/>
+  <text x="30" y="36" font-family="Fira Code, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#8ce5d0">CREDENTIALS · VERIFIED</text>
+  <text x="930" y="36" font-family="Fira Code, monospace" font-size="12" font-weight="700" fill="#4ade80" text-anchor="end">● VERIFIED
+    <animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/>
+  </text>
+  <!-- scan line -->
+  <rect x="0" y="48" width="960" height="2" fill="url(#certLine)">
+    <animate attributeName="y" values="48;292" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- travelling packet -->
+  <circle r="4" fill="#00e676"><animateMotion dur="4s" repeatCount="indefinite" path="M -10 60 H 970"/></circle>
+  <circle r="4" fill="#22d3ee"><animateMotion dur="5s" begin="1s" repeatCount="indefinite" path="M 970 180 H -10"/></circle>
+
+  <!-- CEH v13 -->
+  <g>
+    <rect x="20" y="56" width="450" height="104" rx="12" class="chip"/>
+    <rect x="20" y="56" width="450" height="104" rx="12" class="chipGlow"><animate attributeName="stroke-dashoffset" values="0;-48" dur="2s" repeatCount="indefinite"/></rect>
+    <circle cx="66" cy="108" r="26" fill="rgba(0,230,118,.08)" stroke="#00e676"/>
+    <circle cx="66" cy="108" r="32" class="sealRing"><animateTransform attributeName="transform" type="rotate" from="0 66 108" to="360 66 108" dur="12s" repeatCount="indefinite"/></circle>
+    <text x="66" y="115" class="sealTxt">✓</text>
+    <text x="108" y="92" class="tag">CERTIFICATION · EC-COUNCIL</text>
+    <text x="108" y="118" class="title">CEH v13</text>
+    <text x="108" y="142" class="sub">Certified Ethical Hacker · 2025</text>
+  </g>
+  <!-- BCA -->
+  <g>
+    <rect x="490" y="56" width="450" height="104" rx="12" class="chip"/>
+    <rect x="490" y="56" width="450" height="104" rx="12" class="chipGlow"><animate attributeName="stroke-dashoffset" values="0;-48" dur="2s" begin=".5s" repeatCount="indefinite"/></rect>
+    <circle cx="536" cy="108" r="26" fill="rgba(34,211,238,.08)" stroke="#22d3ee"/>
+    <circle cx="536" cy="108" r="32" class="sealRing"><animateTransform attributeName="transform" type="rotate" from="0 536 108" to="360 536 108" dur="12s" repeatCount="indefinite"/></circle>
+    <text x="536" y="115" class="sealTxtCyan">B</text>
+    <text x="578" y="92" class="tag">DEGREE · 2021–2024</text>
+    <text x="578" y="118" class="title">BCA · 2021–2024</text>
+    <text x="578" y="142" class="sub">St. Aloysius, Mangaluru</text>
+  </g>
+  <!-- WsCube -->
+  <g>
+    <rect x="20" y="176" width="450" height="104" rx="12" class="chip"/>
+    <rect x="20" y="176" width="450" height="104" rx="12" class="chipGlow"><animate attributeName="stroke-dashoffset" values="0;-48" dur="2s" begin="1s" repeatCount="indefinite"/></rect>
+    <circle cx="66" cy="228" r="26" fill="rgba(244,63,94,.08)" stroke="#f43f5e"/>
+    <circle cx="66" cy="228" r="32" class="sealRing"><animateTransform attributeName="transform" type="rotate" from="0 66 228" to="360 66 228" dur="12s" repeatCount="indefinite"/></circle>
+    <text x="66" y="235" class="sealTxtRose">◈</text>
+    <text x="108" y="212" class="tagRose">TRAINING · COMPLETED OCT 2026</text>
+    <text x="108" y="238" class="title">WsCube SOC Training</text>
+    <text x="108" y="262" class="sub">SOC Analyst Training · 6-week</text>
+  </g>
+  <!-- Hackerschool -->
+  <g>
+    <rect x="490" y="176" width="450" height="104" rx="12" class="chip"/>
+    <rect x="490" y="176" width="450" height="104" rx="12" class="chipGlow"><animate attributeName="stroke-dashoffset" values="0;-48" dur="2s" begin="1.5s" repeatCount="indefinite"/></rect>
+    <circle cx="536" cy="228" r="26" fill="rgba(0,230,118,.08)" stroke="#00e676"/>
+    <circle cx="536" cy="228" r="32" class="sealRing"><animateTransform attributeName="transform" type="rotate" from="0 536 228" to="360 536 228" dur="12s" repeatCount="indefinite"/></circle>
+    <text x="536" y="235" class="sealTxt">⌁</text>
+    <text x="578" y="212" class="tag">TRAINING · 2024–2025</text>
+    <text x="578" y="238" class="title">Hackerschool</text>
+    <text x="578" y="262" class="sub">Bengaluru · Ethical hacking</text>
+  </g>
+</svg>

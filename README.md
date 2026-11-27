@@ -93,6 +93,19 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
 
 ![Animated SOC divider](./soc-divider.svg)
 
+## Education &amp; certification
+
+![Education and certification — CEH v13, BCA 2021–2024, WsCube SOC Training, Hackerschool](./certificates.svg)
+
+| Credential | Issuer | Year |
+| --- | --- | --- |
+| **CEH v13** — Certified Ethical Hacker | EC-Council | 2025 — [View certificate (PDF)](./certificates/ECC-CEH-ANSI-Certificate.pdf) |
+| **BCA** — Bachelor of Computer Applications | St. Aloysius (Deemed to be University), Mangaluru | 2021–2024 |
+| **SOC Analyst Training** — 6-week | WsCube Tech | Oct 2026 |
+| **Ethical hacking training** | Hackerschool, Bengaluru | 2024–2025 |
+
+![Animated SOC divider](./soc-divider.svg)
+
 <details>
 <summary><strong>📊 GitHub activity</strong></summary>
 
