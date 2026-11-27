@@ -57,6 +57,6 @@
   <text class="num flash" x="560" y="478" fill="#ff5f57" font-size="28">4625: 3 failed ⚠</text>
   <text class="small" x="560" y="516">top sourcetype: syslog 283,976</text>
 </g>
-<text x="70" y="580" font-family="monospace" font-size="18" fill="#9fb3c8">Real screenshot: projects/splunk-bots-v3/dashboard.png — this frame animates around it on the portfolio site</text>
+<text x="70" y="580" font-family="monospace" font-size="18" fill="#9fb3c8">Real screenshot: dashboard.png — animated frame on the portfolio site</text>
 <text x="1130" y="620" text-anchor="end" font-family="monospace" font-size="16" fill="#5b7186">dsouzaglen.github.io/Glen_portfolio</text>
 </svg>

@@ -66,15 +66,28 @@ I hold a **BCA (2021–2024)** from St. Aloysius (Deemed to be University), Mang
 
 ## Project portfolio
 
-![SOC Monitoring Dashboard grows to 2,083,056 events while an alert queue is triaged into true-positive and false-positive verdicts](./project-showcase.svg)
-
-![Animated frame for the real Splunk BOTS v3 dashboard screenshot — 2,083,056 events, 4624: 427, 4625: 3, syslog 283,976 on top, 4-panel dashboard](./projects/splunk-bots-v3/dashboard-frame.svg)
-
-![Windows Attack Detection Lab maps three lab attacks to MITRE ATT&CK while a phishing email is checked against SPF, DKIM and DMARC](./soc-lab-showcase.svg)
-
-![Animated SOC divider](./soc-divider.svg)
-
-[SOC Monitoring Dashboard · My portfolio](https://dsouzaglen.github.io/Glen_portfolio/) · [SOC Alert Investigation · Project notes](projects/soc-alert-investigation/) · [Windows Attack Detection Lab · Project notes](projects/windows-attack-detection/) · [Phishing Triage · Project notes](projects/phishing-triage/)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://dsouzaglen.github.io/Glen_portfolio/"><img src="./projects/splunk-bots-v3/dashboard-frame.svg" width="100%" alt="SOC Monitoring Dashboard — Splunk, BOTS v3, 2,083,056 events, 4-panel dashboard" /></a><br />
+      <strong>SOC Monitoring Dashboard</strong> — Splunk · BOTS v3 · 2,083,056 events · <a href="https://dsouzaglen.github.io/Glen_portfolio/">My portfolio</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="projects/soc-alert-investigation/"><img src="./projects/soc-alert-investigation.svg" width="100%" alt="SOC Alert Investigation — Splunk and Wazuh, triage across 2 SIEM platforms" /></a><br />
+      <strong>SOC Alert Investigation</strong> — Splunk · Wazuh · Incident report · <a href="projects/soc-alert-investigation/">Project notes</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="projects/windows-attack-detection/"><img src="./projects/windows-attack-detection.svg" width="100%" alt="Windows Attack Detection Lab — 3-machine VMware lab, 3 lab attacks mapped to MITRE ATT&CK" /></a><br />
+      <strong>Windows Attack Detection Lab</strong> — Wazuh · Sysmon · Suricata · <a href="projects/windows-attack-detection/">Project notes</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="projects/phishing-triage/"><img src="./projects/phishing-triage.svg" width="100%" alt="Phishing Email Triage — SPF, DKIM, DMARC checks and IOC enrichment with VirusTotal and AbuseIPDB" /></a><br />
+      <strong>Phishing Triage</strong> — Python · Streamlit · IOC enrichment · <a href="projects/phishing-triage/">Project notes</a>
+    </td>
+  </tr>
+</table>
 
 **[Visit my portfolio ↗](https://dsouzaglen.github.io/Glen_portfolio/)**
 
